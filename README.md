@@ -4,6 +4,8 @@
 
 Backend API server for **[CyberRadar](https://github.com/Dek-Studio/CyberRadar-Web)**. Written in **Rust**.
 
+Hosted by us on: `https://api.cyberradar.fyi`
+
 ## Function
 
 The point of this backend is calling the **[CERT.PL](https://cert.pl)** advisories API, filtering the response to get only information useful to our app, and exposing it. In the future, it may also expose other data needed by the app.
