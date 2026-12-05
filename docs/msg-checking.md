@@ -17,9 +17,9 @@ These components combine to calculate a cumulative risk score representing the l
 
 ### Total score calculation
 
-$
+$$
     S = S_{kwd} + P_{url} + P_{syn}
-$
+$$
 
 **Where:**  
     $S$ - Total risk score assigned to the message.  
