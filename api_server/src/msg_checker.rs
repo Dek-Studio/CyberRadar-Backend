@@ -40,9 +40,14 @@ pub fn check_msg(msg: &str, state: Arc<MsgCheckerState>) -> (u32, Vec<String>) {
 
     let msg = msg.to_lowercase();
 
+    let msg_tokens: Vec<&str> = msg
+        .split(|c: char| c.is_whitespace() || c.is_ascii_punctuation())
+        .filter(|t: &&str| !t.is_empty())
+        .collect();
+
     // Check if each keyword is contained in message, if it is - add its weight to total and push its category to categories
     for keyword in &state.keywords {
-        if msg.contains( &keyword.value.as_str() ) {
+        if msg_tokens.contains( &keyword.value.as_str() ) {
             total += &keyword.weight;
             if !found_categories.contains(&keyword.category.as_str()) { found_categories.push(&keyword.category) }
         }
